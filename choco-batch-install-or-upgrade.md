@@ -47,28 +47,26 @@ choco upgrade python3 --install-args "'/quiet InstallAllUsers=0 PrependPath=0 Ta
 # previous version tried
 choco install python3 --install-args "'/quiet InstallAllUsers=0 PrependPath=0 TargetDir=D:\PFiles_x64\choco\python3'" --params "/InstallDir:D:\PFiles_x64\choco\python3"
 
-# if you need it
-# choco upgrade markdownmonster --install-args "'/DIR=D:\PFiles_x64\choco\mdmonster'" --confirm
-# choco upgrade notepadplusplus --install-args "'/D=D:\PFiles_x64\choco\npp'" --confirm
-
 # rest for which worked
 choco install adobereader --install-args "'INSTALLDIR=D:\PFiles_x86\choco\adobe'" --confirm
 choco install adobereader-update --install-args "'INSTALLDIR=D:\PFiles_x86\choco\adobe'" --confirm
 
 ## Markdown monster
-choco install markdownmonster --install-args "'/DIR=D:\PFiles_x64\choco\mdmonster'" --confirm
+choco upgrade markdownmonster --install-args "'/DIR=D:\PFiles_x64\choco\mdmonster'" --confirm
 ## It installs but please be aware installer is not good, might as well be lagging on version,
 choco install mysql --install-args "'INSTALLDIR=D:\PFiles_x64\choco\MySQL' DATADIR=D:\PFiles_x64\choco\MySQL\Data"
+
 ## Putty
 choco install putty.install --install-args "'INSTALLDIR=D:\PFiles_x64\choco\Putty'" --confirm
-
 choco install pidgin  --install-args "'/D=D:\PFiles_x86\choco\pidgin'" --confirm
 
-choco install winrar --install-args "'/DD:\PFiles_x64\choco\winrar'" --confirm
-choco install pdftk --install-args "'/DIR=D:\PFiles_x86\choco\pdftk'" --confirm
-
+# caution!! data loss!!
+# choco upgrade notepadplusplus --install-args "'/D=D:\PFiles_x64\choco\npp'" --confirm
+```
 
 ### Uninstall
+uninstall syntax
+
 ```powershell
 choco uninstall AppName --confirm
 ```
