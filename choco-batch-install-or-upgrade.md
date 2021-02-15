@@ -35,7 +35,7 @@ choco install pwsh --confirm
 # using binary zip from here https://dotnet.microsoft.com/download/dotnet-core/3.1 instead
 
 # Most Frequent List
-choco upgrade vscode --params "/NoDesktopIcon /NoQuicklaunchIcon /DontAddToPath" --install-args "'/DIR=D:\PFiles_x64\choco\VSCode'" --confirm
+choco install vscode --params "/NoDesktopIcon /NoQuicklaunchIcon /DontAddToPath /NoContextMenuFiles /NoContextMenuFolders" --install-args "'/DIR=D:\PFiles_x64\choco\VSCode'" --confirm
 choco upgrade git.install --params "'/NoShellIntegration /NoAutoCrlf /WindowsTerminal /SChannel'" --install-args "'/DIR=D:\PFiles_x64\choco\git'" --confirm
 
 choco upgrade keepass --install-args "'/DIR=D:\PFiles_x64\choco\keepass'" --confirm
