@@ -17,7 +17,8 @@ StartX pwsh
 
 ```powershell
 choco install powershell-core --install-args "'INSTALLFOLDER=D:\PFiles_x64\choco\pwsh`
- ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0 REGISTER_MANIFEST=1 ENABLE_PSREMOTING=0'" --confirm
+ ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0 REGISTER_MANIFEST=1 ENABLE_PSREMOTING=0'"`
+ --packageparameters '"/CleanUpPath"' --confirm
 ```
 
 cmds in batch,
