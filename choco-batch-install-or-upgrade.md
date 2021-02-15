@@ -7,6 +7,19 @@
 StartX pwsh
 ```
 
+`powershell` upgrade,
+
+1. open legacy powershell and run,
+
+```powershell
+.\Init-App.ps1 choco
+```
+
+```powershell
+choco install powershell-core --install-args "'INSTALLFOLDER=D:\PFiles_x64\choco\pwsh`
+ ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0 REGISTER_MANIFEST=1 ENABLE_PSREMOTING=0'" --confirm
+```
+
 cmds in batch,
 
 ```powershell
