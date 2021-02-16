@@ -1,5 +1,5 @@
 ### How to invoke the shell
-- Remember updating Vars, $Env:ChocolateyToolsLocation, remove cpe_client and add chocolatey URL
+- Remember updating Vars, `$Env:ChocolateyToolsLocation`, remove cpe_client and add chocolatey URL
 - Set choco install dir (might be)
 - now, taken care of by  (prev: Init-App choco)
 
@@ -17,7 +17,8 @@ StartX pwsh
 
 ```powershell
 choco install powershell-core --install-args "'INSTALLFOLDER=D:\PFiles_x64\choco\pwsh`
- ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0 REGISTER_MANIFEST=1 ENABLE_PSREMOTING=0'"`
+ ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0 ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0 REGISTER_MANIFEST=1`
+ ENABLE_PSREMOTING=0'"`
  --packageparameters '"/CleanUpPath"' --confirm
 ```
 
