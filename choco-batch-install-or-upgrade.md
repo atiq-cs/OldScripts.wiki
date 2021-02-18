@@ -37,7 +37,7 @@ choco install pwsh --confirm
 
 # Most Frequent List
 choco install vscode --params "/NoDesktopIcon /NoQuicklaunchIcon /DontAddToPath /NoContextMenuFiles /NoContextMenuFolders" --install-args "'/DIR=D:\PFiles_x64\choco\VSCode'" --confirm
-choco upgrade git.install --params "'/NoShellIntegration /NoAutoCrlf /WindowsTerminal /SChannel'" --install-args "'/DIR=D:\PFiles_x64\choco\git'" --confirm
+choco upgrade git --params="'/NoAutoCrlf /WindowsTerminal /NoShellIntegration /NoGuiHereIntegration /SChannel'" --installarguments "'/DIR=D:\PFiles_x64\choco\git'" --confirm
 
 choco upgrade keepass --install-args "'/DIR=D:\PFiles_x64\choco\keepass'" --confirm
 choco upgrade mediainfo-cli --install-args "'/D=D:\PFiles_x86\choco\MediaInfo'" --confirm
