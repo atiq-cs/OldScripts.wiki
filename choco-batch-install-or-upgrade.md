@@ -86,3 +86,8 @@ uninstall syntax
 choco uninstall AppName --confirm
 ```
 
+
+### binary installations,
+
+    $ signal-desktop-beta-win-1.40.1-beta.1.exe /NoShortcut /NoAutoUpdate /D=D:\PFiles_x64\choco\signal
+
