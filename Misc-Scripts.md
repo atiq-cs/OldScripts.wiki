@@ -28,3 +28,24 @@ cd "C:\ProgData\Microsoft Visual Studio 10.0\Common7\Tools"
 .\vsvars32.bat
 popd
 ```
+
+
+`pacman-timer.ps1` from 2015-03
+
+SVN Pacman timer
+for reference, to find time difference
+
+```powershell
+# Small classic
+& 'C:\Python27\ArcGISx6410.2\python.exe' pacman.py -p AlphaBetaAgent -l smallClassic -a depth=4 -k 2
+$StartDate=(GET-DATE)
+& 'C:\Python27\ArcGISx6410.2\python.exe' pacman.py -p AlphaBetaAgent -l smallClassic -a depth=4 -k 2
+$EndDate=(GET-DATE)
+NEW-TIMESPAN –Start $StartDate –End $EndDate
+
+# cmd variations
+# test classic
+# & 'C:\Python27\ArcGISx6410.2\python.exe' pacman.py -p ReflexAgent -l testClassic
+# Medium classic
+# & 'C:\Python27\ArcGISx6410.2\python.exe' pacman.py -p ReflexAgent -l MediumClassic -k 2
+```
