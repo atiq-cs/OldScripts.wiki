@@ -1,3 +1,9 @@
+Open an editor elevated mode to access a file that only admin has permission on,
+
+```powershell
+Start-Process $EditorProgram -Verb Runas -ArgumentList $hostsFilePath -ErrorAction 'stop'
+```
+
 ### Expand-Archive
 Deprecated by `Expand-Archive` (in PS 5.1 or higher).
 
