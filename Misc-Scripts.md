@@ -55,3 +55,68 @@ NEW-TIMESPAN –Start $StartDate –End $EndDate
 # Medium classic
 # & 'C:\Python27\ArcGISx6410.2\python.exe' pacman.py -p ReflexAgent -l MediumClassic -k 2
 ```
+
+`apply-settings.ps1` contents follow,
+
+```powershell
+<#
+.SYNOPSIS
+  Manage console shortcut setting
+
+.DESCRIPTION
+  Updated 2013 and 2014
+  Apply settings for the changes made in saconsole.lnk and Windows Powershell Profile
+
+.EXAMPLE
+.NOTES
+    Modulized version to reduce size of Init script.
+   Deprecated
+   Not seeing anything to publish from this one.
+   Demos
+   - if else block
+#>
+
+if ($args.Count -gt 1) 
+{ 
+    echo "Wrong number of arguments." 
+    break
+}
+
+if ($args.Count -eq 0) {
+    $cmdswitch = "garbage"
+}
+else { 
+    $cmdswitch = $args[0]
+}
+
+if ($cmdswitch.Equals("toggle")) {
+    # Bakup
+    echo "Storing info back to script dir."
+    if ( -not (Test-Path $env:PS_SC_DIR\Bakup)) { md $env:PS_SC_DIR\Bakup }
+    #backup saconsole.lnk and copy
+    mv -Force $env:PS_SC_DIR/saconsole.lnk $env:PS_SC_DIR/Bakup
+    cp $env:windir/saconsole.lnk $env:PS_SC_DIR
+    
+    <# This part is currently deprecated
+    backup profile and copy
+    if (Test-Path $env:PS_SC_DIR/Bakup/WindowsPowerShell) { rd -Recurse -Force $env:PS_SC_DIR/Bakup/WindowsPowerShell }
+    mv -Force $env:PS_SC_DIR/WindowsPowerShell $env:PS_SC_DIR/Bakup
+    cp -Recurse $env:userprofile/Documents/WindowsPowerShell $env:PS_SC_DIR#>
+}
+# Powershell `elseif` instead of else if
+elseif ($cmdswitch.Equals("garbage")) {
+    # Bakup
+    echo "Applying script settings into system."
+    if ( -not (Test-Path $env:PS_SC_DIR\Bakup)) { md $env:PS_SC_DIR\Bakup }
+    if (Test-Path $env:PS_SC_DIR/Bakup/saconsole.lnk) { mv -Force $env:windir/saconsole.lnk $env:PS_SC_DIR/Bakup/saconsole.lnk }
+    cp $env:PS_SC_DIR/saconsole.lnk $env:windir
+    #backup profile and copy
+    if (Test-Path $env:PS_SC_DIR/Bakup/WindowsPowerShell) { rd -Recurse -Force $env:PS_SC_DIR/Bakup/WindowsPowerShell }
+    if (Test-Path $env:userprofile/Documents/WindowsPowerShell) { cp -Recurse -Force $env:userprofile/Documents/WindowsPowerShell -Destination $env:PS_SC_DIR/Bakup }
+    cp -Recurse $env:PS_SC_DIR/WindowsPowerShell $env:userprofile/Documents/
+    rd -Recurse -Force $env:userprofile/Documents/WindowsPowerShell/.svn
+}
+else {
+    echo "Wrong cmd argument" 
+}
+```
